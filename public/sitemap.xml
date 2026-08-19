@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sostituire il dominio prima della pubblicazione. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ar-tech.local/</loc><priority>1.0</priority></url>
+  <url><loc>https://ar-tech.local/servizi/</loc><priority>0.9</priority></url>
+  <url><loc>https://ar-tech.local/progetti/</loc><priority>0.9</priority></url>
+  <url><loc>https://ar-tech.local/chi-sono/</loc><priority>0.7</priority></url>
+  <url><loc>https://ar-tech.local/contatti/</loc><priority>0.8</priority></url>
+  <url><loc>https://ar-tech.local/en/</loc><priority>0.8</priority></url>
+  <url><loc>https://ar-tech.local/en/services/</loc><priority>0.7</priority></url>
+  <url><loc>https://ar-tech.local/en/projects/</loc><priority>0.7</priority></url>
+  <url><loc>https://ar-tech.local/en/about/</loc><priority>0.6</priority></url>
+  <url><loc>https://ar-tech.local/en/contact/</loc><priority>0.7</priority></url>
+</urlset>
