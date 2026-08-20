@@ -53,6 +53,35 @@
   .page-cta { padding-block: 56px; }
 }
 
+.contact-channel-list a { color:#c8ceca; overflow-wrap:anywhere; }
+.contact-channel-list a:hover { color:var(--accent); }
+.form-honey { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; opacity:0 !important; }
+.contact-form .form-privacy { display:grid; grid-template-columns:20px 1fr; gap:11px; align-items:start; margin:22px 0 0; color:#aeb5b0; font:13px/1.55 var(--font-sans); letter-spacing:0; cursor:pointer; }
+.contact-form .form-privacy input { width:18px; height:18px; margin:1px 0 0; padding:0; accent-color:var(--accent); }
+.contact-form .form-privacy a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+.contact-form .form-privacy a:hover { color:var(--accent); }
+.form-status { min-height:22px; margin:0 0 14px; font-size:13px; line-height:1.5; }
+.form-status:empty { min-height:0; margin:0; }
+.form-status.is-loading { color:#aeb5b0; }
+.form-status.is-success { color:var(--accent); }
+.form-status.is-error { color:#ff8c79; }
+.form-status a { color:inherit; text-decoration:underline; }
+.contact-form button:disabled { opacity:.55; cursor:wait; }
+.manifesto-photo { overflow:hidden; background:#0a0c0b; }
+.manifesto-photo img { width:100%; height:100%; object-fit:cover; object-position:center 22%; filter:saturate(.9) contrast(1.03); }
+.manifesto-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(5,8,6,.68),transparent 42%),linear-gradient(115deg,transparent 58%,rgba(168,255,79,.08)); pointer-events:none; }
+.manifesto-photo small { z-index:2; color:#d5dad6; }
+.case-live-link { margin-top:24px; }
+
+@media (max-width:1020px) {
+  .manifesto-photo { width:100%; max-width:none; min-height:520px; }
+}
+
+@media (max-width:760px) {
+  .manifesto-photo { min-height:440px; }
+  .manifesto-photo img { object-position:center 18%; }
+}
+
 /* Internal pages use a quieter editorial header, not a repeated split-screen template. */
 .page-hero { min-height: 360px; padding-block: 74px 58px; }
 .page-hero::after { display: none; }
