@@ -1,7 +1,9 @@
+{
 const STORAGE_KEY = 'artech_cookie_consent_v1';
 const CONSENT_VERSION = 1;
 const isEnglish = document.documentElement.lang === 'en';
-const policyHref = window.location.protocol === 'file:' ? './cookie.html' : (isEnglish ? '/en/cookie.html' : '/cookie.html');
+const siteRoot = new URL('../', document.currentScript.src);
+const policyHref = new URL(isEnglish ? 'en/cookie.html' : 'cookie.html', siteRoot).href;
 
 const copy = isEnglish
   ? {
@@ -202,3 +204,4 @@ document.addEventListener('keydown', (event) => {
 const storedConsent = readConsent();
 if (storedConsent) applyConsent(storedConsent);
 else requestAnimationFrame(() => openBanner(false));
+}

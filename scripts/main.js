@@ -1,11 +1,11 @@
-import './cookie-consent.js';
-
 const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const mobileMenu = document.querySelector('[data-mobile-menu]');
 const navLinks = document.querySelectorAll('.desktop-nav a, .mobile-menu a[href^="#"]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isEnglish = document.documentElement.lang === 'en';
+const siteRoot = new URL('../', document.currentScript.src);
+const siteFile = (path) => new URL(path, siteRoot).href;
 
 const whatsappLink = document.createElement('a');
 const whatsappMessage = isEnglish
@@ -16,13 +16,13 @@ whatsappLink.href = `https://wa.me/393405567578?text=${encodeURIComponent(whatsa
 whatsappLink.target = '_blank';
 whatsappLink.rel = 'noopener noreferrer';
 whatsappLink.setAttribute('aria-label', isEnglish ? 'Contact Andrea on WhatsApp' : 'Contatta Andrea su WhatsApp');
-whatsappLink.innerHTML = '<img src="/assets/icons/whatsapp.svg" alt="" aria-hidden="true">';
+whatsappLink.innerHTML = `<img src="${siteFile('assets/icons/whatsapp.svg')}" alt="" aria-hidden="true">`;
 document.body.append(whatsappLink);
 
 const pageTransition = document.createElement('div');
 pageTransition.className = 'page-transition page-transition-enter';
 pageTransition.setAttribute('aria-hidden', 'true');
-pageTransition.innerHTML = '<img src="/assets/brand/logo-primary-green.png" alt=""><i></i>';
+pageTransition.innerHTML = `<img src="${siteFile('assets/brand/logo-primary-green.png')}" alt=""><i></i>`;
 document.body.append(pageTransition);
 
 requestAnimationFrame(() => requestAnimationFrame(() => pageTransition.classList.remove('page-transition-enter')));
@@ -117,6 +117,31 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
   const status = form.querySelector('[data-form-status]');
   const submitButton = form.querySelector('[data-form-submit]');
   const defaultButtonContent = submitButton?.innerHTML;
+  const successDialog = document.createElement('dialog');
+  successDialog.className = 'form-success-dialog';
+  successDialog.setAttribute('aria-labelledby', 'form-success-title');
+  successDialog.innerHTML = `
+    <button class="form-success-close" type="button" data-success-close aria-label="${isEnglish ? 'Close confirmation' : 'Chiudi conferma'}">×</button>
+    <div class="form-success-mark" aria-hidden="true"><i></i></div>
+    <p class="kicker">${isEnglish ? 'ENQUIRY / RECEIVED' : 'RICHIESTA / RICEVUTA'}</p>
+    <h2 id="form-success-title">${isEnglish ? 'Message received.' : 'Messaggio ricevuto.'}</h2>
+    <p>${isEnglish
+      ? 'Thank you for contacting me. I will review the details and reply personally as soon as possible.'
+      : 'Grazie per avermi contattato. Leggerò i dettagli e ti risponderò personalmente appena possibile.'}</p>
+    <div class="form-success-meta">
+      <span><small>${isEnglish ? 'CONTACT' : 'REFERENTE'}</small><strong>Andrea Ruzittu</strong></span>
+      <span><small>${isEnglish ? 'REPLY' : 'RISPOSTA'}</small><strong>${isEnglish ? 'Normally within a few hours' : 'Normalmente entro poche ore'}</strong></span>
+    </div>
+    <div class="form-success-actions">
+      <button class="button button-primary" type="button" data-success-close>${isEnglish ? 'Done, close' : 'Perfetto, chiudi'}</button>
+      <a class="button" href="${siteFile(isEnglish ? 'en/index.html' : 'index.html')}">${isEnglish ? 'Back to home' : 'Torna alla home'}</a>
+    </div>`;
+  document.body.append(successDialog);
+
+  successDialog.querySelectorAll('[data-success-close]').forEach((button) => button.addEventListener('click', () => successDialog.close()));
+  successDialog.addEventListener('click', (event) => {
+    if (event.target === successDialog) successDialog.close();
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -152,6 +177,7 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
           ? 'Enquiry sent. Andrea will reply as soon as possible.'
           : 'Richiesta inviata. Andrea ti risponderà appena possibile.';
       }
+      successDialog.showModal();
     } catch {
       if (status) {
         status.className = 'form-status is-error';
