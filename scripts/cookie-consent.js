@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'artech_cookie_consent_v1';
 const CONSENT_VERSION = 1;
 const isEnglish = document.documentElement.lang === 'en';
+const policyHref = window.location.protocol === 'file:' ? './cookie.html' : (isEnglish ? '/en/cookie.html' : '/cookie.html');
 
 const copy = isEnglish
   ? {
@@ -112,7 +113,7 @@ banner.innerHTML = `
     <p class="kicker">PRIVACY / COOKIE</p>
     <h2 id="cookie-title">${copy.title}</h2>
     <p id="cookie-description">${copy.intro}</p>
-    <a href="${isEnglish ? '/en/cookie.html' : '/cookie.html'}">${copy.policy} <b>↗</b></a>
+    <a href="${policyHref}">${copy.policy} <b>↗</b></a>
   </div>
   <div class="cookie-details" data-cookie-details hidden>
     <h3>${copy.detailsTitle}</h3>
